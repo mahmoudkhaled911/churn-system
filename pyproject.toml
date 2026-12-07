@@ -1,0 +1,49 @@
+[project]
+name = "churn"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Mahmoud Khaled", email = "mahmoudkhaled911911@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.2",
+    "joblib>=1.6.0",
+    "lightgbm>=4.7.0",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "python-multipart>=0.0.34",
+    "redis>=8.2.0",
+    "scikit-learn>=1.9.1",
+    "shap>=0.54.1",
+    "slowapi>=0.1.10",
+    "uvicorn[standard]>=0.55.0",
+    "xgboost>=3.4.1",
+]
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "locust>=2.48.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = ["frontend"]
+
+[tool.ruff.lint]
+# E/F: basic errors | I: import order | B: common bugs | UP: modern syntax | S: security (Bandit)
+select = ["E", "F", "I", "B", "UP", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]      # assert is normal inside tests
+"loadtest/*" = ["S311"]   # random is fine for fake test data
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
